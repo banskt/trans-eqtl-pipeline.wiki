@@ -70,6 +70,7 @@ done
 ./gNetLMM_analyse --merge_assoc0_scan  --assoc0file $ASSOC0FILE --nSnps 10000 --bfile $BFILE
 ```
 4. Run a lot of stuff (again, look at [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage))
+But, it doesn't work, because it produces 0 vstructures and hence gives error in subsequent commands.
 ```
 ./gNetLMM_analyse --compute_anchors  --bfile $BFILE --pfile $PFILE --assoc0file $ASSOC0FILE --anchorfile $ANCHORFILE --anchor_thresh=$ANCHOR_THRESH  --window=$WINDOW --cis
 for i in $(seq 0 10 90)
