@@ -1,1 +1,1 @@
-Welcome to the trans-eqtl-pipeline wiki!
+A collection of technical stuff.
