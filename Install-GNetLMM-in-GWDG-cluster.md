@@ -1,4 +1,4 @@
-1. Cloned the repository
+1. Clone the repository
 ```
 git clone git@github.com:PMBio/GNetLMM.git
 ```
@@ -19,7 +19,7 @@ python setup.py build
 python setup.py install
 cd ..
 ```
-4. Within GNetLMM, I copied the binaries in the outermost folder. These binaries are Python files which import modules using full path, which are only visible if they are in the parent folder
+4. Within GNetLMM, copy the binaries in the outermost folder. These binaries are Python files which import modules using full path, which are only visible if they are in the parent folder
 ```
 cd GNetLMM
 cp GNetLMM/bin/gNetLMM_* .
