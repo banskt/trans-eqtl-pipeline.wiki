@@ -10,7 +10,7 @@ conda info --envs
 conda create --name py27 python=2.7 scipy numpy h5py matplotlib
 source activate py27
 ```
-3. Install legacy limix from Github. The official limix[https://github.com/limix/limix] or even the official [limix-legacy](https://github.com/limix/limix-legacy) do not work [checked].
+3. Install legacy limix from Github. The official [limix](https://github.com/limix/limix) or even the official [limix-legacy](https://github.com/limix/limix-legacy) do not work [checked].
 ```
 git clone git@github.com:PMBio/limix.git
 cd limix
