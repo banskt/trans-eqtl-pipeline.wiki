@@ -62,7 +62,7 @@ PLOTFILE=${CURDIR}/out/power.pdf
 ./gNetLMM_simPheno --bfile $BFILE --pfile $PFILE
 ./gNetLMM_preprocess --plink_path plink --bfile $BFILE --cfile $CFILE --compute_covariance
 ```
-3. Initial scan.
+3. Run initial association scan and merge the results.
 ```
 for i in $(seq 0 10000 40000)
 do
