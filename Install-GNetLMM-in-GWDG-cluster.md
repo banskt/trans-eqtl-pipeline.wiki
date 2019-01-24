@@ -33,7 +33,7 @@ cd ~/packages/GNetLMM
 cp GNetLMM/bin/gNetLMM_* .
 ```
 ## Testing
-Follow the [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage).
+Follow the instructions for [preprocessing](https://github.com/PMBio/GNetLMM/wiki/Preprocessing), [running GNetLMM](https://github.com/PMBio/GNetLMM/wiki/Running-GNetLMM) and [postprocessing](https://github.com/PMBio/GNetLMM/wiki/Postprocessing). There is also a [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage).
 1. Set the enviorment
 ```
 source activate py27
@@ -57,43 +57,61 @@ VFILE=${CURDIR}/out/vstructures_thresh1e-6_wnd2000
 ASSOCFILE=${CURDIR}/out/gnetlmm_thresh1e-6_wnd2000
 PLOTFILE=${CURDIR}/out/power.pdf
 ```
-2. Simulate phenotypes and create kinship matrix.
+2. Simulate phenotypes and create kinship matrix (preprocessing).
 ```
 ./gNetLMM_simPheno --bfile $BFILE --pfile $PFILE
 ./gNetLMM_preprocess --plink_path plink --bfile $BFILE --cfile $CFILE --compute_covariance
 ```
-3. Run initial association scan and merge the results.
+3. Run GNetLMM.
 ```
+# Run initial association scan and merge the results
 for i in $(seq 0 10000 40000)
 do
     ./gNetLMM_analyse --initial_scan --bfile $BFILE --pfile $PFILE --ffile $FFILE --cfile $CFILE.cov --assoc0file   $ASSOC0FILE --startSnpIdx $i --nSnps 10000 
 done
 ./gNetLMM_analyse --merge_assoc0_scan  --assoc0file $ASSOC0FILE --nSnps 10000 --bfile $BFILE
-```
-4. Run a lot of stuff (again, look at [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage))
-But, it doesn't work, because it produces 0 vstructures and hence gives error in subsequent commands.
-```
+
+# Compute the marginal gene-gene correlations when splitting the genes in groups of size 25
+for i in $(seq 0 25 100)
+do
+    ./gNetLMM_analyse --gene_corr --pfile $PFILE --gfile $GFILE  --startTraitIdx $i --nTraits 25
+done
+
+# Merge the results obtained by the partial correlation scans
+./gNetLMM_analyse --merge_corr  --gfile $GFILE  --pfile $PFILE --nTraits 25
+
+# Compute the cis-anchors
 ./gNetLMM_analyse --compute_anchors  --bfile $BFILE --pfile $PFILE --assoc0file $ASSOC0FILE --anchorfile $ANCHORFILE --anchor_thresh=$ANCHOR_THRESH  --window=$WINDOW --cis
+
+# Find the V-structures
 for i in $(seq 0 10 90)
 do
-    ./gNetLMM_analyse --find_vstructures --pfile $PFILE --gfile $ASSOC0FILE --anchorfile $ANCHORFILE --assoc0file $ASSOC0FILE --window $WINDOW --vfile $VFILE --bfile $BFILE --startTraitIdx $i --nTraits 10
+    ./gNetLMM_analyse --find_vstructures --bfile $BFILE --pfile $PFILE --gfile $GFILE --anchorfile $ANCHORFILE --assoc0file $ASSOC0FILE --vfile $VFILE --window $WINDOW --startTraitIdx $i --nTraits 10
 done
 ./gNetLMM_postprocess --concatenate --infiles $VFILE --outfile $VFILE
+
+# Update the associations for which V-structures are found
 for i in $(seq 0 10 90)
 do
     ./gNetLMM_analyse --update_assoc --bfile $BFILE --pfile $PFILE --cfile $CFILE.cov --ffile $FFILE --vfile $VFILE --assocfile $ASSOCFILE --startTraitIdx $i --nTraits 10
 done
 ./gNetLMM_postprocess --concatenate --infiles $ASSOCFILE  --outfile $ASSOCFILE
-./gNetLMM_postprocess --merge_assoc --assoc0file $ASSOC0FILE --assocfile $ASSOCFILE
-./gNetLMM_postprocess --nice_output --bfile $BFILE --pfile $PFILE --vfile $VFILE --outfile $VFILE.nice
+```
 
+4. Postprocess.
+```
+./gNetLMM_postprocess --merge_assoc --assoc0file $ASSOC0FILE --assocfile $ASSOCFILE
+./gNetLMM_postprocess --nice_output --bfile $BFILE --pfile $PFILE --vfile $VFILE --outfile $VFILE.nice --assoc0file $ASSOC0FILE --assocfile $ASSOCFILE
+```
+
+5. Run the algorithm again, this time blocking the causal chain anchor snp -> anchor gene -> focal gene by conditioning on the focal gene.
+```
 for i in $(seq 0 10 90)
 do
-     ./gNetLMM_analyse --block_assoc --bfile $BFILE --pfile $PFILE --cfile $CFILE.cov --ffile $FFILE --vfile $VFILE --assocfile $ASSOCFILE.block --startTraitIdx $i --nTraits 10
+    ./gNetLMM_analyse --block_assoc --bfile $BFILE --pfile $PFILE --cfile $CFILE.cov --ffile $FFILE --vfile $VFILE --assocfile $ASSOCFILE.block --startTraitIdx $i --nTraits 10
 done
 ./gNetLMM_postprocess --concatenate --infiles $ASSOCFILE.block  --outfile $ASSOCFILE.block
 ./gNetLMM_postprocess --merge_assoc --assoc0file $ASSOC0FILE --assocfile $ASSOCFILE.block
-
+./gNetLMM_postprocess --nice_output --bfile $BFILE --pfile $PFILE --vfile $VFILE --outfile $VFILE.nice --assocfile $ASSOCFILE --assoc0file $ASSOC0FILE --blockfile $ASSOCFILE.block
 ./gNetLMM_postprocess --plot_power --assocfile $ASSOCFILE --assoc0file $ASSOC0FILE --plotfile $PLOTFILE --pfile $PFILE --bfile $BFILE --window $WINDOW --blockfile $ASSOCFILE.block
-./gNetLMM_postprocess --nice_output --bfile $BFILE --pfile $PFILE --vfile $VFILE --outfile $VFILE.nice --assocfile $ASSOCFILE --assoc0file $ASSOC0FILE --blockfile $BLOCKFILE
 ```
