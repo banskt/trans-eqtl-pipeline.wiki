@@ -33,7 +33,8 @@ cd ~/packages/GNetLMM
 cp GNetLMM/bin/gNetLMM_* .
 ```
 ## Testing
-Follow the instructions for [preprocessing](https://github.com/PMBio/GNetLMM/wiki/Preprocessing), [running GNetLMM](https://github.com/PMBio/GNetLMM/wiki/Running-GNetLMM) and [postprocessing](https://github.com/PMBio/GNetLMM/wiki/Postprocessing). There is also a [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage).
+There is a [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage) for running GNetLMM, but the demo needs some modified arguments and filepaths for running properly. Consult the demo for understanding, and use the following code for running the demo. Official instructions for [preprocessing](https://github.com/PMBio/GNetLMM/wiki/Preprocessing), [running GNetLMM](https://github.com/PMBio/GNetLMM/wiki/Running-GNetLMM) and [postprocessing](https://github.com/PMBio/GNetLMM/wiki/Postprocessing) were followed.
+
 1. Set the enviorment
 ```
 source activate py27
