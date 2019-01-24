@@ -49,6 +49,7 @@ FFILE=${CURDIR}/data/1000G_chr22/ones.txt
 PFILE=${CURDIR}/out/pheno
 CFILE=${CURDIR}/out/chrom22
 ASSOC0FILE=${CURDIR}/out/lmm
+GFILE=${CURDIR}/out/genes
 ANCHOR_THRESH=1e-6
 ANCHORFILE=${CURDIR}/out/cisanchor_thresh1e-6_wnd2000.txt
 WINDOW=2000
