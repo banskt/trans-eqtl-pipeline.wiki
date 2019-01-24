@@ -35,12 +35,18 @@ cp GNetLMM/bin/gNetLMM_* .
 ## Testing
 There is a [demo](https://github.com/PMBio/GNetLMM/wiki/Example-Usage) for running GNetLMM, but the demo needs some modified arguments and filepaths for running properly. Consult the demo for understanding, and use the following code for running the demo. Official instructions for [preprocessing](https://github.com/PMBio/GNetLMM/wiki/Preprocessing), [running GNetLMM](https://github.com/PMBio/GNetLMM/wiki/Running-GNetLMM) and [postprocessing](https://github.com/PMBio/GNetLMM/wiki/Postprocessing) were followed.
 
-1. Set the enviorment
+<details><summary>1. Set the environment</summary>
+<p>
+
 ```
 source activate py27
 module load plink/1.90
 ```
-2. Create the output folder, set filenames and parameters.
+</p></details>
+
+<details><summary>2. Create the output folder, set filenames and parameters.</summary>
+<p>
+
 ```
 cd ~/packages/GNetLMM
 mkdir out
@@ -58,12 +64,20 @@ VFILE=${CURDIR}/out/vstructures_thresh1e-6_wnd2000
 ASSOCFILE=${CURDIR}/out/gnetlmm_thresh1e-6_wnd2000
 PLOTFILE=${CURDIR}/out/power.pdf
 ```
-2. Simulate phenotypes and create kinship matrix (preprocessing).
+</p></details>
+
+<details><summary>3. Simulate phenotypes and create kinship matrix (preprocessing).</summary>
+<p>
+
 ```
 ./gNetLMM_simPheno --bfile $BFILE --pfile $PFILE
 ./gNetLMM_preprocess --plink_path plink --bfile $BFILE --cfile $CFILE --compute_covariance
 ```
-3. Run GNetLMM.
+</p></details>
+
+<details><summary>4. Run GNetLMM.</summary>
+<p>
+
 ```
 # Run initial association scan and merge the results
 for i in $(seq 0 10000 40000)
@@ -98,14 +112,20 @@ do
 done
 ./gNetLMM_postprocess --concatenate --infiles $ASSOCFILE  --outfile $ASSOCFILE
 ```
+</p></details>
 
-4. Postprocess.
+<details><summary>5. Postprocess.</summary>
+<p>
+
 ```
 ./gNetLMM_postprocess --merge_assoc --assoc0file $ASSOC0FILE --assocfile $ASSOCFILE
 ./gNetLMM_postprocess --nice_output --bfile $BFILE --pfile $PFILE --vfile $VFILE --outfile $VFILE.nice --assoc0file $ASSOC0FILE --assocfile $ASSOCFILE
 ```
+</p></details>
 
-5. Run the algorithm again, this time blocking the causal chain anchor snp -> anchor gene -> focal gene by conditioning on the focal gene.
+<details><summary>6. Run the algorithm again, this time blocking the causal chain anchor snp → anchor gene → focal gene by conditioning on the focal gene.</summary>
+<p>
+
 ```
 for i in $(seq 0 10 90)
 do
@@ -116,3 +136,4 @@ done
 ./gNetLMM_postprocess --nice_output --bfile $BFILE --pfile $PFILE --vfile $VFILE --outfile $VFILE.nice --assocfile $ASSOCFILE --assoc0file $ASSOC0FILE --blockfile $ASSOCFILE.block
 ./gNetLMM_postprocess --plot_power --assocfile $ASSOCFILE --assoc0file $ASSOC0FILE --plotfile $PLOTFILE --pfile $PFILE --bfile $BFILE --window $WINDOW --blockfile $ASSOCFILE.block
 ```
+</p></details>
